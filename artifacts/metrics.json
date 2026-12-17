@@ -1,0 +1,627 @@
+{
+  "dataset": "GoEmotions simplified (google-research-datasets/go_emotions)",
+  "dataset_source": "https://github.com/google-research/google-research/tree/master/goemotions",
+  "source_columns": {
+    "text": "English Reddit comment",
+    "labels": "list of integer emotion IDs",
+    "id": "comment identifier"
+  },
+  "train_examples": 43410,
+  "validation_examples": 5426,
+  "test_examples": 5427,
+  "num_labels": 28,
+  "labels": [
+    "admiration",
+    "amusement",
+    "anger",
+    "annoyance",
+    "approval",
+    "caring",
+    "confusion",
+    "curiosity",
+    "desire",
+    "disappointment",
+    "disapproval",
+    "disgust",
+    "embarrassment",
+    "excitement",
+    "fear",
+    "gratitude",
+    "grief",
+    "joy",
+    "love",
+    "nervousness",
+    "optimism",
+    "pride",
+    "realization",
+    "relief",
+    "remorse",
+    "sadness",
+    "surprise",
+    "neutral"
+  ],
+  "threshold": 0.5,
+  "cleaning": "Lowercase; remove URLs, punctuation and repeated whitespace; retain stop words; no stemming or lemmatization; TF-IDF fits vocabulary on train only.",
+  "features": "TF-IDF word unigrams and bigrams; min_df=2; max_features=80000; sublinear_tf=True",
+  "baseline": {
+    "model": "One-vs-Rest Multinomial Naive Bayes",
+    "threshold": 0.5,
+    "micro_f1": 0.044560540872771975,
+    "macro_f1": 0.016738812612689245,
+    "weighted_f1": 0.041620243122114174,
+    "subset_accuracy": 0.023954302561267734,
+    "hamming_loss": 0.04091973992471505,
+    "classification_report": {
+      "admiration": {
+        "precision": 1.0,
+        "recall": 0.017857142857142856,
+        "f1-score": 0.03508771929824561,
+        "support": 504.0
+      },
+      "amusement": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 264.0
+      },
+      "anger": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 198.0
+      },
+      "annoyance": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 320.0
+      },
+      "approval": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 351.0
+      },
+      "caring": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 135.0
+      },
+      "confusion": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 153.0
+      },
+      "curiosity": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 284.0
+      },
+      "desire": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 83.0
+      },
+      "disappointment": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 151.0
+      },
+      "disapproval": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 267.0
+      },
+      "disgust": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 123.0
+      },
+      "embarrassment": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 37.0
+      },
+      "excitement": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 103.0
+      },
+      "fear": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 78.0
+      },
+      "gratitude": {
+        "precision": 0.9841269841269841,
+        "recall": 0.17613636363636365,
+        "f1-score": 0.2987951807228916,
+        "support": 352.0
+      },
+      "grief": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 6.0
+      },
+      "joy": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 161.0
+      },
+      "love": {
+        "precision": 0.8888888888888888,
+        "recall": 0.03361344537815126,
+        "f1-score": 0.06477732793522267,
+        "support": 238.0
+      },
+      "nervousness": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 23.0
+      },
+      "optimism": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 186.0
+      },
+      "pride": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 16.0
+      },
+      "realization": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 145.0
+      },
+      "relief": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 11.0
+      },
+      "remorse": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 56.0
+      },
+      "sadness": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 156.0
+      },
+      "surprise": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 141.0
+      },
+      "neutral": {
+        "precision": 0.673469387755102,
+        "recall": 0.03693340794627868,
+        "f1-score": 0.070026525198939,
+        "support": 1787.0
+      },
+      "micro avg": {
+        "precision": 0.8100558659217877,
+        "recall": 0.022910412387422974,
+        "f1-score": 0.044560540872771975,
+        "support": 6329.0
+      },
+      "macro avg": {
+        "precision": 0.12666018788467767,
+        "recall": 0.00944786999349773,
+        "f1-score": 0.016738812612689245,
+        "support": 6329.0
+      },
+      "weighted avg": {
+        "precision": 0.3579488149607554,
+        "recall": 0.022910412387422974,
+        "f1-score": 0.041620243122114174,
+        "support": 6329.0
+      },
+      "samples avg": {
+        "precision": 0.02671826054910632,
+        "recall": 0.025305570910877706,
+        "f1-score": 0.02576623057551747,
+        "support": 6329.0
+      }
+    }
+  },
+  "final_model": {
+    "model": "Class-weighted One-vs-Rest Logistic Regression",
+    "threshold": 0.5,
+    "micro_f1": 0.5029695842582038,
+    "macro_f1": 0.44259597037127324,
+    "weighted_f1": 0.5266795374858597,
+    "subset_accuracy": 0.24820342730790493,
+    "hamming_loss": 0.05452236173629208,
+    "classification_report": {
+      "admiration": {
+        "precision": 0.5252808988764045,
+        "recall": 0.7420634920634921,
+        "f1-score": 0.6151315789473685,
+        "support": 504.0
+      },
+      "amusement": {
+        "precision": 0.7272727272727273,
+        "recall": 0.8787878787878788,
+        "f1-score": 0.7958833619210978,
+        "support": 264.0
+      },
+      "anger": {
+        "precision": 0.33035714285714285,
+        "recall": 0.5606060606060606,
+        "f1-score": 0.4157303370786517,
+        "support": 198.0
+      },
+      "annoyance": {
+        "precision": 0.23622047244094488,
+        "recall": 0.46875,
+        "f1-score": 0.31413612565445026,
+        "support": 320.0
+      },
+      "approval": {
+        "precision": 0.21727395411605938,
+        "recall": 0.4586894586894587,
+        "f1-score": 0.2948717948717949,
+        "support": 351.0
+      },
+      "caring": {
+        "precision": 0.1761006289308176,
+        "recall": 0.4148148148148148,
+        "f1-score": 0.24724061810154527,
+        "support": 135.0
+      },
+      "confusion": {
+        "precision": 0.2345679012345679,
+        "recall": 0.6209150326797386,
+        "f1-score": 0.34050179211469533,
+        "support": 153.0
+      },
+      "curiosity": {
+        "precision": 0.30093457943925234,
+        "recall": 0.5669014084507042,
+        "f1-score": 0.39316239316239315,
+        "support": 284.0
+      },
+      "desire": {
+        "precision": 0.3412698412698413,
+        "recall": 0.5180722891566265,
+        "f1-score": 0.41148325358851673,
+        "support": 83.0
+      },
+      "disappointment": {
+        "precision": 0.17192982456140352,
+        "recall": 0.32450331125827814,
+        "f1-score": 0.22477064220183487,
+        "support": 151.0
+      },
+      "disapproval": {
+        "precision": 0.21571648690292758,
+        "recall": 0.5243445692883895,
+        "f1-score": 0.3056768558951965,
+        "support": 267.0
+      },
+      "disgust": {
+        "precision": 0.3950617283950617,
+        "recall": 0.5203252032520326,
+        "f1-score": 0.44912280701754387,
+        "support": 123.0
+      },
+      "embarrassment": {
+        "precision": 0.2926829268292683,
+        "recall": 0.32432432432432434,
+        "f1-score": 0.3076923076923077,
+        "support": 37.0
+      },
+      "excitement": {
+        "precision": 0.21810699588477367,
+        "recall": 0.5145631067961165,
+        "f1-score": 0.3063583815028902,
+        "support": 103.0
+      },
+      "fear": {
+        "precision": 0.5555555555555556,
+        "recall": 0.7051282051282052,
+        "f1-score": 0.6214689265536724,
+        "support": 78.0
+      },
+      "gratitude": {
+        "precision": 0.8522427440633246,
+        "recall": 0.9176136363636364,
+        "f1-score": 0.8837209302325582,
+        "support": 352.0
+      },
+      "grief": {
+        "precision": 0.375,
+        "recall": 0.5,
+        "f1-score": 0.42857142857142855,
+        "support": 6.0
+      },
+      "joy": {
+        "precision": 0.4090909090909091,
+        "recall": 0.7267080745341615,
+        "f1-score": 0.5234899328859061,
+        "support": 161.0
+      },
+      "love": {
+        "precision": 0.6710963455149501,
+        "recall": 0.8487394957983193,
+        "f1-score": 0.7495361781076066,
+        "support": 238.0
+      },
+      "nervousness": {
+        "precision": 0.2727272727272727,
+        "recall": 0.2608695652173913,
+        "f1-score": 0.26666666666666666,
+        "support": 23.0
+      },
+      "optimism": {
+        "precision": 0.37658227848101267,
+        "recall": 0.6397849462365591,
+        "f1-score": 0.47410358565737054,
+        "support": 186.0
+      },
+      "pride": {
+        "precision": 0.6,
+        "recall": 0.375,
+        "f1-score": 0.46153846153846156,
+        "support": 16.0
+      },
+      "realization": {
+        "precision": 0.1939799331103679,
+        "recall": 0.4,
+        "f1-score": 0.26126126126126126,
+        "support": 145.0
+      },
+      "relief": {
+        "precision": 0.09090909090909091,
+        "recall": 0.2727272727272727,
+        "f1-score": 0.13636363636363635,
+        "support": 11.0
+      },
+      "remorse": {
+        "precision": 0.5164835164835165,
+        "recall": 0.8392857142857143,
+        "f1-score": 0.6394557823129252,
+        "support": 56.0
+      },
+      "sadness": {
+        "precision": 0.36046511627906974,
+        "recall": 0.5961538461538461,
+        "f1-score": 0.4492753623188406,
+        "support": 156.0
+      },
+      "surprise": {
+        "precision": 0.34934497816593885,
+        "recall": 0.5673758865248227,
+        "f1-score": 0.43243243243243246,
+        "support": 141.0
+      },
+      "neutral": {
+        "precision": 0.5511590727418065,
+        "recall": 0.7716843872411864,
+        "f1-score": 0.6430403357425973,
+        "support": 1787.0
+      },
+      "micro avg": {
+        "precision": 0.4054158607350097,
+        "recall": 0.6623479222626008,
+        "f1-score": 0.5029695842582038,
+        "support": 6329.0
+      },
+      "macro avg": {
+        "precision": 0.37705046150478605,
+        "recall": 0.5663832850135367,
+        "f1-score": 0.44259597037127324,
+        "support": 6329.0
+      },
+      "weighted avg": {
+        "precision": 0.4453215171012562,
+        "recall": 0.6623479222626008,
+        "f1-score": 0.5266795374858597,
+        "support": 6329.0
+      },
+      "samples avg": {
+        "precision": 0.4671211842024446,
+        "recall": 0.6795958479208893,
+        "f1-score": 0.5228096729755104,
+        "support": 6329.0
+      }
+    }
+  },
+  "transformer_comparison": {
+    "model": "DistilBERT (distilbert-base-uncased)",
+    "task": "28-label GoEmotions multilabel classification",
+    "training_environment": "Kaggle Tesla T4 GPU",
+    "epochs": 3,
+    "max_token_length": 128,
+    "train_examples": 43410,
+    "validation_examples": 5426,
+    "test_examples": 5427,
+    "threshold": 0.5,
+    "test_metrics": {
+      "micro_f1": 0.5582839949529264,
+      "macro_f1": 0.3749743991580337,
+      "weighted_f1": 0.5156714325074773,
+      "subset_accuracy": 0.43265155702966646,
+      "hamming_loss": 0.029949459053936665
+    },
+    "validation_threshold_tuning": {
+      "selection_metric": "micro_f1",
+      "selected_threshold": 0.25,
+      "validation_micro_f1": 0.60083,
+      "test_evaluation_at_selected_threshold": true,
+      "note": "The fixed-threshold test metrics above use 0.50. The 0.25 threshold was selected on validation data and has now also been evaluated on the held-out test split as part of the validation-tuned comparison."
+    },
+    "training_runtime_minutes": 7.8,
+    "notebook": "transformer_comparison_goemotions_kaggle.ipynb",
+    "validation_tuned_test_metrics": {
+      "threshold": 0.25,
+      "validation_micro_f1": 0.60083,
+      "micro_f1": 0.599882,
+      "macro_f1": 0.439548,
+      "weighted_f1": 0.583115,
+      "subset_accuracy": 0.417358,
+      "hamming_loss": 0.035642
+    }
+  },
+  "hybrid_comparison": {
+    "model": "Validation-tuned score-level blend of TF-IDF Logistic Regression and DistilBERT",
+    "formula": "distilbert_weight * distilbert_scores + (1 - distilbert_weight) * tfidf_logistic_regression_scores",
+    "distilbert_weight": 0.75,
+    "tfidf_weight": 0.25,
+    "threshold": 0.35,
+    "selection_metric": "validation micro_f1",
+    "validation_micro_f1": 0.604255,
+    "train_examples": 43410,
+    "validation_examples": 5426,
+    "test_examples": 5427,
+    "test_metrics": {
+      "micro_f1": 0.603192,
+      "macro_f1": 0.446158,
+      "weighted_f1": 0.58444,
+      "subset_accuracy": 0.440759,
+      "hamming_loss": 0.033872
+    },
+    "validation_tuned_test_comparison": [
+      {
+        "model": "TF-IDF + Logistic Regression",
+        "distilbert_weight": 0.0,
+        "threshold": 0.6,
+        "validation_micro_f1": 0.517635,
+        "micro_f1": 0.511495,
+        "macro_f1": 0.449021,
+        "weighted_f1": 0.52047,
+        "subset_accuracy": 0.306615,
+        "hamming_loss": 0.043769
+      },
+      {
+        "model": "DistilBERT",
+        "distilbert_weight": 1.0,
+        "threshold": 0.25,
+        "validation_micro_f1": 0.60083,
+        "micro_f1": 0.599882,
+        "macro_f1": 0.439548,
+        "weighted_f1": 0.583115,
+        "subset_accuracy": 0.417358,
+        "hamming_loss": 0.035642
+      },
+      {
+        "model": "Hybrid",
+        "distilbert_weight": 0.75,
+        "threshold": 0.35,
+        "validation_micro_f1": 0.604255,
+        "micro_f1": 0.603192,
+        "macro_f1": 0.446158,
+        "weighted_f1": 0.58444,
+        "subset_accuracy": 0.440759,
+        "hamming_loss": 0.033872
+      }
+    ],
+    "note": "Blend weight and threshold selected on validation data; metrics reported here are from the held-out test split. Scores are blended model outputs and are not calibrated probabilities. Hybrid result is experimental; the Moodline Streamlit app uses TF-IDF Logistic Regression.",
+    "per_emotion_threshold_experiment": {
+      "threshold_selection": {
+        "metric": "per-label validation F1",
+        "candidate_thresholds": "0.05 through 0.95 in 0.05 increments",
+        "tie_break": "threshold nearest to global threshold",
+        "minimum_validation_positive_support": 20,
+        "fallback_threshold": 0.35,
+        "validation_positive_support_fallback_labels": {
+          "grief": 13,
+          "pride": 15,
+          "relief": 18
+        }
+      },
+      "test_metrics": {
+        "micro_f1": 0.591772,
+        "macro_f1": 0.470119,
+        "weighted_f1": 0.594208,
+        "subset_accuracy": 0.390639,
+        "hamming_loss": 0.038333
+      },
+      "comparison_to_global_035_test_metrics": {
+        "micro_f1": 0.603192,
+        "macro_f1": 0.446158,
+        "weighted_f1": 0.58444,
+        "subset_accuracy": 0.440759,
+        "hamming_loss": 0.033872
+      },
+      "validation_joy_comparison": {
+        "positive_support": 172,
+        "global_threshold_0_35": {
+          "true_positives": 101,
+          "false_positives": 74,
+          "false_negatives": 71,
+          "precision": 0.577143,
+          "recall": 0.587209,
+          "f1": 0.582133
+        },
+        "per_emotion_threshold_0_30": {
+          "true_positives": 111,
+          "false_positives": 92,
+          "false_negatives": 61,
+          "precision": 0.546798,
+          "recall": 0.645349,
+          "f1": 0.592
+        },
+        "interpretation": "On validation, the Joy threshold of 0.30 recovers 10 more true positives and adds 18 false positives versus 0.35. Because the threshold was selected on validation F1, this comparison is a tuning result and may be optimistic."
+      },
+      "test_rare_label_outcome": {
+        "grief_f1": 0.0,
+        "pride_f1": 0.0,
+        "relief_f1": 0.0,
+        "note": "These labels used the 0.35 global fallback because each had fewer than 20 positive validation examples."
+      },
+      "selected_thresholds": {
+        "admiration": 0.45,
+        "amusement": 0.35,
+        "anger": 0.3,
+        "annoyance": 0.25,
+        "approval": 0.3,
+        "caring": 0.25,
+        "confusion": 0.25,
+        "curiosity": 0.35,
+        "desire": 0.5,
+        "disappointment": 0.25,
+        "disapproval": 0.25,
+        "disgust": 0.3,
+        "embarrassment": 0.15,
+        "excitement": 0.35,
+        "fear": 0.25,
+        "gratitude": 0.6,
+        "grief": 0.35,
+        "joy": 0.3,
+        "love": 0.45,
+        "nervousness": 0.15,
+        "optimism": 0.35,
+        "pride": 0.35,
+        "realization": 0.2,
+        "relief": 0.35,
+        "remorse": 0.3,
+        "sadness": 0.4,
+        "surprise": 0.35,
+        "neutral": 0.3
+      }
+    }
+  }
+}

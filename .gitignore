@@ -1,0 +1,14 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Local secrets and notebook checkpoints
+.env
+.streamlit/secrets.toml
+**/.ipynb_checkpoints/
+
+# Optional locally downloaded training data
+data/
