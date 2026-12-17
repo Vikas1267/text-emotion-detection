@@ -30,7 +30,7 @@ Streamlit prints a local URL when the app starts. The saved model is in `artifac
 
 ## Deploy from GitHub with Streamlit Community Cloud
 
-1. Create a GitHub repository named `moodline-text-emotion` and push this project to its `main` branch. Keep `app.py`, `requirements.txt`, and the `artifacts/` folder at the repository root.
+1. Create a GitHub repository named `text-emotion-detection` and push this project to its `main` branch. Keep `app.py`, `requirements.txt`, and the `artifacts/` folder at the repository root.
 2. Sign in at [share.streamlit.io](https://share.streamlit.io/) using GitHub and authorize access to the repository.
 3. Choose **Create app**, select the repository and `main` branch, and set the app file to `app.py`.
 4. Open **Advanced settings** and select **Python 3.15** to match the serialized model's Python and scikit-learn environment. Save the settings and deploy.
