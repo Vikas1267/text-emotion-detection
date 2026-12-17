@@ -59,19 +59,19 @@ st.markdown(
         font: 700 20px 'Manrope', sans-serif; letter-spacing: 0;
       }
       .masthead-meta { margin-left: auto; color: var(--muted); font-size: 10px; }
-      .hero { padding: 52px 0 24px; max-width: 780px; }
+      .hero { padding: 34px 0 18px; max-width: 780px; }
       .eyebrow, .section-kicker {
         color: #63816d; font: 500 10px 'DM Mono', monospace;
         letter-spacing: .13em; text-transform: uppercase;
       }
       .hero h1 {
-        margin: 12px 0 14px; color: var(--ink); font: 700 clamp(42px, 6vw, 68px)/1.02 'Manrope', sans-serif;
+        margin: 12px 0 12px; color: var(--ink); font: 700 clamp(40px, 5.6vw, 62px)/1.02 'Manrope', sans-serif;
         letter-spacing: -.065em;
       }
       .hero h1 em { color: #4e775d; font-family: Georgia, serif; font-weight: 500; }
       .hero-copy { max-width: 620px; color: #69746e; font-size: 16px; line-height: 1.65; }
       div[data-testid="stTextArea"] textarea {
-        min-height: 145px; border: 1px solid var(--line); border-radius: 10px;
+        min-height: 125px; border: 1px solid var(--line); border-radius: 10px;
         background: #fff; color: var(--ink); font-size: 16px; line-height: 1.55;
       }
       div[data-testid="stTextArea"] textarea:focus { border-color: #719477; box-shadow: 0 0 0 1px #719477; }
@@ -190,9 +190,12 @@ with st.sidebar:
     st.markdown("**TF–IDF + Logistic Regression**")
     st.caption("A lightweight, multilabel classifier trained on the simplified GoEmotions dataset.")
     final_metrics = metrics.get("final_model", {})
-    metric_a, metric_b = st.columns(2)
-    metric_a.metric("Micro-F1", f"{final_metrics.get('micro_f1', 0):.3f}" if final_metrics else "—")
-    metric_b.metric("Macro-F1", f"{final_metrics.get('macro_f1', 0):.3f}" if final_metrics else "—")
+    micro_f1 = f"{final_metrics['micro_f1']:.3f}" if final_metrics else "—"
+    macro_f1 = f"{final_metrics['macro_f1']:.3f}" if final_metrics else "—"
+    st.markdown(
+        f'<div class="result-card"><strong>Held-out test scores</strong><br><span class="subtle">Micro-F1&nbsp; {micro_f1} &nbsp; · &nbsp; Macro-F1&nbsp; {macro_f1}</span></div>',
+        unsafe_allow_html=True,
+    )
     st.caption("Held-out test split · threshold 0.50. F1 is an evaluation measure, not accuracy.")
     st.markdown("---")
     st.markdown("**28 labels** · 27 emotions and neutral")
@@ -210,7 +213,7 @@ for index, sample in enumerate(SAMPLES):
 text = st.text_area(
     "YOUR TEXT",
     key="emotion_text",
-    height=155,
+    height=130,
     max_chars=MAX_TEXT_LENGTH,
     placeholder="Write a short sentence or comment…",
     label_visibility="collapsed",
