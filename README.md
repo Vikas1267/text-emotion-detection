@@ -6,12 +6,12 @@ The interface and training workflow are tailored for this project. The model is 
 
 ## Try it locally
 
-Requires Python 3.15 to match the environment used to create the bundled scikit-learn artifact.
+Use Python 3.14 for local development and Streamlit Community Cloud. The runtime pins scikit-learn and joblib to the versions used for the bundled model.
 
 ### Windows PowerShell
 
 ```powershell
-py -3.15 -m venv .venv
+py -3.14 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 streamlit run app.py
@@ -20,7 +20,7 @@ streamlit run app.py
 ### macOS or Linux
 
 ```bash
-python3.15 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 streamlit run app.py
@@ -33,7 +33,7 @@ Streamlit prints a local URL when the app starts. The saved model is in `artifac
 1. Create a GitHub repository named `text-emotion-detection` and push this project to its `main` branch. Keep `app.py`, `requirements.txt`, and the `artifacts/` folder at the repository root.
 2. Sign in at [share.streamlit.io](https://share.streamlit.io/) using GitHub and authorize access to the repository.
 3. Choose **Create app**, select the repository and `main` branch, and set the app file to `app.py`.
-4. Open **Advanced settings** and select **Python 3.15** to match the serialized model's Python and scikit-learn environment. Save the settings and deploy.
+4. Open **Advanced settings** and select **Python 3.14**, the newest version currently offered in the deployment dialog. Save the settings and deploy.
 5. Wait for dependency installation and startup. Streamlit will provide the public app URL. Later pushes to the selected branch update the app automatically.
 
 The deployment dependencies are in the root `requirements.txt`. Keep the trained model artifact in GitHub; the app loads it from `artifacts/emotion_model.joblib` and does not need secrets or environment variables.
